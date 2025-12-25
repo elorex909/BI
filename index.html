@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Business Adminstration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8a2be2;
+            --primary-light: #a855f7;
+            --primary-dark: #6a0dad;
+            --secondary: #00d4ff;
+            --accent: #ff4d8d;
+            --success: #00ff9d;
+            --warning: #ffcc00;
+            --info: #00ccff;
+            
+            --gradient-1: linear-gradient(135deg, #8a2be2 0%, #00d4ff 100%);
+            --gradient-2: linear-gradient(135deg, #ff4d8d 0%, #a855f7 100%);
+            --gradient-3: linear-gradient(135deg, #00ff9d 0%, #00d4ff 100%);
+            --gradient-dark: linear-gradient(135deg, #0a0a0f 0%, #1a0b30 100%);
+            
+            --glass-light: rgba(255, 255, 255, 0.1);
+            --glass-medium: rgba(138, 43, 226, 0.15);
+            --glass-dark: rgba(20, 10, 40, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            
+            --neon-purple: 0 0 20px rgba(138, 43, 226, 0.5);
+            --neon-blue: 0 0 20px rgba(0, 212, 255, 0.5);
+            --neon-pink: 0 0 20px rgba(255, 77, 141, 0.5);
+            
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.2);
+            --shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --shadow-heavy: 0 20px 50px rgba(0, 0, 0, 0.4);
+            
+            --text-light: #ffffff;
+            --text-lighter: #f0f0ff;
+            --text-gray: #b0b0d0;
+            --text-dark: #0a0a0f;
+            
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2.5rem;
+            --space-xl: 4rem;
+            --space-xxl: 6rem;
+            
+            --font-xs: 0.9rem;
+            --font-sm: 1.1rem;
+            --font-md: 1.4rem;
+            --font-lg: 1.8rem;
+            --font-xl: 2.5rem;
+            --font-xxl: 3.5rem;
+            
+            --radius-sm: 10px;
+            --radius-md: 20px;
+            --radius-lg: 30px;
+            --radius-xl: 40px;
+            
+            --transition-fast: 0.3s ease;
+            --transition-medium: 0.5s ease;
+            --transition-slow: 0.8s ease;
+        }
+
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--gradient-dark);
+            color: var(--text-light);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ===== BACKGROUND EFFECTS ===== */
+        .bg-effects {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .gradient-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.2;
+        }
+
+        .circle-1 {
+            width: 500px;
+            height: 500px;
+            top: -200px;
+            right: -200px;
+            background: var(--primary);
+        }
+
+        .circle-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -150px;
+            left: -150px;
+            background: var(--secondary);
+        }
+
+        /* ===== CONTAINERS ===== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        section {
+            padding: var(--space-xl) 0;
+            position: relative;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            background: var(--glass-dark);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            box-shadow: var(--neon-purple);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-sm);
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.7rem 1.2rem;
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: white;
+            background: rgba(138, 43, 226, 0.2);
+            box-shadow: var(--neon-purple);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: var(--gradient-1);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.6rem;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: var(--font-xxl);
+            font-weight: 800;
+            margin-bottom: var(--space-lg);
+            background: linear-gradient(90deg, var(--text-lighter), var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: var(--font-lg);
+            color: var(--text-gray);
+            margin-bottom: var(--space-xl);
+            line-height: 1.8;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: var(--space-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-lg);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: var(--neon-purple);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-light);
+            background: rgba(138, 43, 226, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-light);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(138, 43, 226, 0.1);
+        }
+
+        /* ===== CHAPTERS SECTION ===== */
+        .chapters-section {
+            position: relative;
+            padding: var(--space-xxl) 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-xxl);
+        }
+
+        .section-title {
+            font-size: var(--font-xxl);
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: var(--space-sm);
+        }
+
+        .section-subtitle {
+            font-size: var(--font-lg);
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+        }
+
+        .chapter-card {
+            background: var(--glass-medium);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            transition: all var(--transition-medium);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+            border-color: rgba(138, 43, 226, 0.3);
+        }
+
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .chapter-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .chapter-title {
+            font-size: var(--font-lg);
+            font-weight: 700;
+            color: white;
+        }
+
+        .chapter-number {
+            display: block;
+            font-size: var(--font-sm);
+            color: var(--text-gray);
+            margin-bottom: 0.3rem;
+        }
+
+        .chapter-description {
+            color: var(--text-gray);
+            margin-bottom: var(--space-md);
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        /* ===== LESSON CONTENT ===== */
+        .lessons-container {
+            display: none;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .lesson-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .lesson-content.active {
+            display: block;
+        }
+
+        .lesson-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+            padding-bottom: var(--space-lg);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .lesson-title {
+            font-size: var(--font-xxl);
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: var(--space-sm);
+        }
+
+        .lesson-subtitle {
+            font-size: var(--font-lg);
+            color: var(--text-gray);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ===== CONTENT CARDS WITH SCROLLABLE POINTS ===== */
+        .content-card {
+            background: var(--glass-medium);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .card-title {
+            font-size: var(--font-lg);
+            color: white;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-sm);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .card-title i {
+            color: var(--primary-light);
+        }
+
+        /* ===== SCROLLABLE POINTS CONTAINER ===== */
+        .points-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: var(--space-sm);
+            margin: var(--space-md) 0;
+        }
+
+        /* Custom scrollbar for points container */
+        .points-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .points-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        .points-container::-webkit-scrollbar-thumb {
+            background: var(--gradient-1);
+            border-radius: 4px;
+        }
+
+        .points-container::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-2);
+        }
+
+        /* ===== WIDE RECTANGULAR POINTS ===== */
+        .wide-point {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-md);
+            border-right: 4px solid var(--primary);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .wide-point:hover {
+            background: rgba(138, 43, 226, 0.1);
+            transform: translateX(-5px);
+        }
+
+        .point-title {
+            font-size: var(--font-md);
+            color: var(--primary-light);
+            margin-bottom: var(--space-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .point-content {
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin: var(--space-md) 0;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+
+        .highlight-title {
+            color: var(--accent);
+            margin-bottom: var(--space-sm);
+            font-size: var(--font-md);
+        }
+
+        .term-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            margin: var(--space-md) 0;
+            border-left: 3px solid var(--success);
+        }
+
+        .term-title {
+            color: var(--success);
+            margin-bottom: var(--space-xs);
+            font-weight: 600;
+        }
+
+        /* ===== NAVIGATION BUTTONS ===== */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--space-xl);
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--glass-dark);
+            padding: var(--space-xl) 0 var(--space-lg);
+            border-top: 1px solid var(--glass-border);
+            margin-top: var(--space-xxl);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-xl);
+            margin-bottom: var(--space-xl);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .footer-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .footer-logo-text {
+            font-size: var(--font-lg);
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .footer-about {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        .footer-links h3 {
+            color: white;
+            margin-bottom: var(--space-md);
+            font-size: var(--font-md);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--space-lg);
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-gray);
+            font-size: var(--font-sm);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 300px;
+                height: calc(100vh - 70px);
+                background: var(--glass-dark);
+                flex-direction: column;
+                padding: var(--space-xl);
+                transition: right 0.3s ease;
+                gap: var(--space-md);
+                backdrop-filter: blur(20px);
+                border-left: 1px solid var(--glass-border);
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title, .lesson-title {
+                font-size: 2.5rem;
+            }
+            
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --font-xxl: 2rem;
+                --font-xl: 1.8rem;
+                --font-lg: 1.4rem;
+                --space-xl: 3rem;
+                --space-xxl: 4rem;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: var(--space-md);
+            }
+            
+            .nav-buttons .btn {
+                width: 100%;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .points-container {
+                max-height: 300px;
+            }
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(138, 43, 226, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-1);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-effects">
+        <div class="gradient-circle circle-1"></div>
+        <div class="gradient-circle circle-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <a href="#" class="logo" id="homeLink">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="logo-text">BI for CS</span>
+                </a>
+                
+                <div class="nav-links" id="navLinks">
+                    <a href="#home" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        Home
+                    </a>
+                    <a href="#" class="nav-link chapter-link" data-chapter="chapter1">
+                        <i class="fas fa-brain"></i>
+                        Chapter 1
+                    </a>
+                    <a href="#" class="nav-link chapter-link" data-chapter="chapter2">
+                        <i class="fas fa-cogs"></i>
+                        Chapter 2
+                    </a>
+                    <a href="#" class="nav-link chapter-link" data-chapter="chapter3">
+                        <i class="fas fa-history"></i>
+                        Chapter 3
+                    </a>
+                    <a href="#" class="nav-link chapter-link" data-chapter="chapter4">
+                        <i class="fas fa-flag"></i>
+                        Chapter 4
+                    </a>
+                    <a href="#" class="nav-link chapter-link" data-chapter="chapter5">
+                        <i class="fas fa-chess-king"></i>
+                        Chapter 5
+                    </a>
+                    <a href="#" class="nav-link chapter-link" data-chapter="chapter6">
+                        <i class="fas fa-robot"></i>
+                        Chapter 6
+                    </a>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <main id="home">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                       ملخص الامين لضمان الستين<br>
+                       
+                    </h1>
+                    <p class="hero-subtitle">
+                        اكتشف أسرار الإدارة الناجحة في عالم التكنولوجيا! دليلك الشامل لفهم الإدارة الحديثة، 
+                        مصمم خصيصاً لعقول علوم الحاسب الباحثة عن التميز.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#chapters" class="btn btn-primary">
+                            <i class="fas fa-play-circle"></i>
+                           مفيش وقت يدوب تلحق تبدا
+                        </a>
+                        <a href="#" class="btn btn-secondary" id="exploreBtn">
+                            <i class="fas fa-compass"></i>
+                            Explore Chapters
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapters Section -->
+        <section id="chapters" class="chapters-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">الفصول الدراسية</h2>
+                    <p class="section-subtitle">
+                        اختر الفصل الذي تريد دراسته من القائمة التالية. كل فصل مصمم لبناء مهاراتك خطوة بخطوة.
+                    </p>
+                </div>
+                
+                <div class="chapters-grid">
+                    <!-- Chapter 1 -->
+                    <div class="chapter-card" data-chapter="chapter1">
+                        <div class="chapter-header">
+                            <div class="chapter-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div>
+                                <span class="chapter-number">الفصل الأول</span>
+                                <h3 class="chapter-title">مدخل إلى علم الإدارة</h3>
+                            </div>
+                        </div>
+                        <p class="chapter-description">
+                            اكتشف الأساسيات الذهبية للإدارة، كيف تتحول الموارد إلى إنجازات، 
+                            وأسرار النجاح الاقتصادي للدول بدون موارد.
+                        </p>
+                        <a href="#" class="btn btn-primary btn-sm chapter-link" data-chapter="chapter1">
+                            <i class="fas fa-arrow-left"></i>
+                            ابدأ الفصل
+                        </a>
+                    </div>
+
+                    <!-- Chapter 2 -->
+                    <div class="chapter-card" data-chapter="chapter2">
+                        <div class="chapter-header">
+                            <div class="chapter-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div>
+                                <span class="chapter-number">الفصل الثاني</span>
+                                <h3 class="chapter-title">آلية الإدارة العملية</h3>
+                            </div>
+                        </div>
+                        <p class="chapter-description">
+                            تعرف على الوظائف الأربع الرئيسية للإدارة: التخطيط، التنظيم، التوجيه، والرقابة، 
+                            وكيف تجعل المؤسسات تعمل بسلاسة.
+                        </p>
+                        <a href="#" class="btn btn-primary btn-sm chapter-link" data-chapter="chapter2">
+                            <i class="fas fa-arrow-left"></i>
+                            ابدأ الفصل
+                        </a>
+                    </div>
+
+                    <!-- Chapter 3 -->
+                    <div class="chapter-card" data-chapter="chapter3">
+                        <div class="chapter-header">
+                            <div class="chapter-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div>
+                                <span class="chapter-number">الفصل الثالث</span>
+                                <h3 class="chapter-title">تطور الفكر الإداري</h3>
+                            </div>
+                        </div>
+                        <p class="chapter-description">
+                            رحلة عبر تاريخ الفكر الإداري، من المدرسة الكلاسيكية إلى العلاقات الإنسانية 
+                            والعلوم السلوكية والنظريات الحديثة.
+                        </p>
+                        <a href="#" class="btn btn-primary btn-sm chapter-link" data-chapter="chapter3">
+                            <i class="fas fa-arrow-left"></i>
+                            ابدأ الفصل
+                        </a>
+                    </div>
+
+                    <!-- Chapter 4 -->
+                    <div class="chapter-card" data-chapter="chapter4">
+                        <div class="chapter-header">
+                            <div class="chapter-icon">
+                                <i class="fas fa-flag"></i>
+                            </div>
+                            <div>
+                                <span class="chapter-number">الفصل الرابع</span>
+                                <h3 class="chapter-title">التجربة اليابانية</h3>
+                            </div>
+                        </div>
+                        <p class="chapter-description">
+                            اكتشف أسرار النجاح الياباني في الإدارة، من التوظيف مدى الحياة إلى حلقات الجودة 
+                            وفلسفة الكايزن للتحسين المستمر.
+                        </p>
+                        <a href="#" class="btn btn-primary btn-sm chapter-link" data-chapter="chapter4">
+                            <i class="fas fa-arrow-left"></i>
+                            ابدأ الفصل
+                        </a>
+                    </div>
+
+                    <!-- Chapter 5 -->
+                    <div class="chapter-card" data-chapter="chapter5">
+                        <div class="chapter-header">
+                            <div class="chapter-icon">
+                                <i class="fas fa-chess-king"></i>
+                            </div>
+                            <div>
+                                <span class="chapter-number">الفصل الخامس</span>
+                                <h3 class="chapter-title">الإدارة الاستراتيجية</h3>
+                            </div>
+                        </div>
+                        <p class="chapter-description">
+                            تعلم فن القيادة الاستراتيجية، تحليل SWOT، اتخاذ القرارات الذكية، 
+                            وبناء الثقافة التنظيمية الناجحة.
+                        </p>
+                        <a href="#" class="btn btn-primary btn-sm chapter-link" data-chapter="chapter5">
+                            <i class="fas fa-arrow-left"></i>
+                            ابدأ الفصل
+                        </a>
+                    </div>
+
+                    <!-- Chapter 6 -->
+                    <div class="chapter-card" data-chapter="chapter6">
+                        <div class="chapter-header">
+                            <div class="chapter-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div>
+                                <span class="chapter-number">الفصل السادس</span>
+                                <h3 class="chapter-title">الإدارة والذكاء الاصطناعي</h3>
+                            </div>
+                        </div>
+                        <p class="chapter-description">
+                            استكشف مستقبل الإدارة مع الذكاء الاصطناعي، أتمتة العمليات، التجارة الذكية، 
+                            ودعم اتخاذ القرار بالبيانات الضخمة.
+                        </p>
+                        <a href="#" class="btn btn-primary btn-sm chapter-link" data-chapter="chapter6">
+                            <i class="fas fa-arrow-left"></i>
+                            ابدأ الفصل
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lessons Container -->
+    <div class="lessons-container" id="lessonsContainer">
+        <!-- Chapter 1 Content -->
+        <section id="chapter1" class="lesson-content">
+            <div class="container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">الفصل الأول: مدخل إلى علم الإدارة</h1>
+                    <p class="lesson-subtitle">
+                        اكتشف الأساسيات الذهبية للإدارة وكيف تتحول الموارد إلى إنجازات استثنائية
+                    </p>
+                </div>
+                
+                <!-- Point 1 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-bolt"></i>
+                        الإدارة كمحرك اقتصادي
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-question-circle"></i>
+                                السؤال المحوري
+                            </h4>
+                            <div class="point-content">
+                                <p>لماذا تتفوق دول فقيرة في الموارد الطبيعية على دول غنية بها؟</p>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">الحقيقة المذهلة</h5>
+                                    <p>الفرق ليس في <strong>"المَوارد"</strong> بل في <strong>"الإدارة"</strong>!</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-magic"></i>
+                                سر التحول
+                            </h4>
+                            <div class="point-content">
+                                <p>الإدارة هي القوة التي تحول الموارد <strong>"الساكنة"</strong> إلى نتائج <strong>"ديناميكية"</strong></p>
+                                <div class="term-box">
+                                    <p class="term-title">النموذج الياباني</p>
+                                    <p>دولة بلا موارد طبيعية، ولكن بإدارة ذكية أصبحت عملاقاً اقتصادياً</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 2 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-atom"></i>
+                        تعريف الإدارة: علم أم فن؟
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-flask"></i>
+                                الإدارة كعلم
+                            </h4>
+                            <div class="point-content">
+                                <ul style="padding-right: 20px; margin: var(--space-sm) 0;">
+                                    <li>تعتمد على نظريات ومبادئ عالمية</li>
+                                    <li>قواعد نظامية يمكن قياسها</li>
+                                    <li>مثل التخطيط والرقابة العلمية</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-palette"></i>
+                                الإدارة كفن
+                            </h4>
+                            <div class="point-content">
+                                <ul style="padding-right: 20px; margin: var(--space-sm) 0;">
+                                    <li>تعتمد على المهارة الشخصية والحدس</li>
+                                    <li>القدرة على التعامل مع المتغيرات البشرية</li>
+                                    <li>الإبداع في حل المشكلات</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 3 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-balance-scale"></i>
+                        أركان الأداء الإداري
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-bullseye"></i>
+                                الفعالية (Effectiveness)
+                            </h4>
+                            <div class="point-content">
+                                <p><strong>"أداء العمل الصحيح"</strong> - التركيز على تحقيق الأهداف المحددة</p>
+                                <div class="term-box">
+                                    <p>مثال: تحقيق مبيعات مستهدفة بنسبة 100%</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-cogs"></i>
+                                الكفاءة (Efficiency)
+                            </h4>
+                            <div class="point-content">
+                                <p><strong>"أداء العمل بطريقة صحيحة"</strong> - التركيز على تقليل التكلفة والهدر</p>
+                                <div class="term-box">
+                                    <p>مثال: إنجاز العمل بأقل وقت وتكلفة ممكنة</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                ملاحظة هامة
+                            </h4>
+                            <div class="point-content">
+                                <p>قد يكون المدير كفؤاً (يوفر في المصروفات) لكنه غير فعال (لا يحقق الأهداف)!</p>
+                                <p><strong>الحل:</strong> الجمع بين الكفاءة والفعالية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn btn-outline back-home">
+                        <i class="fas fa-home"></i>
+                        الرجوع للرئيسية
+                    </a>
+                    <a href="#" class="btn btn-primary next-chapter" data-next="chapter2">
+                        الفصل الثاني →
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 2 Content -->
+        <section id="chapter2" class="lesson-content">
+            <div class="container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">الفصل الثاني: آلية الإدارة العملية</h1>
+                    <p class="lesson-subtitle">الوظائف الأربع الرئيسية التي تجعل المؤسسات تعمل بسلاسة وكفاءة</p>
+                </div>
+                
+                <!-- Point 1 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-map-marked-alt"></i>
+                        وظيفة التخطيط
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-bullseye"></i>
+                                جوهر التخطيط
+                            </h4>
+                            <div class="point-content">
+                                <p>عملية ذهنية تسبق التنفيذ تهدف إلى:</p>
+                                <ul style="padding-right: 20px; margin: var(--space-sm) 0;">
+                                    <li>تحديد الأهداف بوضوح</li>
+                                    <li>رسم السياسات والإجراءات</li>
+                                    <li>اختيار أفضل الوسائل للتنفيذ</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-clock"></i>
+                                أنواع التخطيط
+                            </h4>
+                            <div class="point-content">
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">تخطيط استراتيجي (طويل الأجل)</h5>
+                                    <p>3-5 سنوات فأكثر ← تقوم به الإدارة العليا</p>
+                                </div>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">تخطيط تكتيكي (متوسط الأجل)</h5>
+                                    <p>1-2 سنوات ← تقوم به الإدارة الوسطى</p>
+                                </div>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">تخطيط تشغيلي (قصير الأجل)</h5>
+                                    <p>يومي/أسبوعي ← تقوم به الإدارة الدنيا</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 2 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-sitemap"></i>
+                        وظيفة التنظيم
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-users"></i>
+                                هدف التنظيم
+                            </h4>
+                            <div class="point-content">
+                                <p>ترتيب الجهود البشرية وتنسيق الموارد المادية لمنع التضارب وتعظيم الإنتاجية</p>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-gem"></i>
+                                مبادئ التنظيم الأساسية
+                            </h4>
+                            <div class="point-content">
+                                <div class="term-box">
+                                    <p class="term-title">وحدة الأمر</p>
+                                    <p>الموظف يتلقى تعليماته من رئيس واحد فقط ← تجنب التشتت</p>
+                                </div>
+                                <div class="term-box">
+                                    <p class="term-title">توازن السلطة والمسؤولية</p>
+                                    <p>لا يجوز إعطاء شخص مسؤولية دون منحه سلطة كافية للتنفيذ</p>
+                                </div>
+                                <div class="term-box">
+                                    <p class="term-title">تدرج السلطة</p>
+                                    <p>سلسلة واضحة من الأعلى إلى الأسفل ← تسلسل قيادي واضح</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 3 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-line"></i>
+                        وظيفتي التوجيه والرقابة
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-users-cog"></i>
+                                التوجيه (العنصر البشري)
+                            </h4>
+                            <div class="point-content">
+                                <ul style="padding-right: 20px; margin: var(--space-sm) 0;">
+                                    <li><strong>القيادة:</strong> فن التأثير والإلهام</li>
+                                    <li><strong>الاتصال:</strong> شبكة المعلومات الحيوية</li>
+                                    <li><strong>التحفيز:</strong> شحن الطاقة البشرية</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-shield-alt"></i>
+                                الرقابة الحديثة
+                            </h4>
+                            <div class="point-content">
+                                <p>ليست "تصيد أخطاء" بل عملية "تصحيحية وتطويرية"</p>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">خطوات الرقابة</h5>
+                                    <ol style="padding-right: 20px; margin: var(--space-sm) 0;">
+                                        <li>وضع المعايير</li>
+                                        <li>قياس الأداء الفعلي</li>
+                                        <li>مقارنة الأداء بالمعايير</li>
+                                        <li>اتخاذ إجراءات تصحيحية</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn btn-outline back-home">
+                        <i class="fas fa-home"></i>
+                        الرجوع للرئيسية
+                    </a>
+                    <div>
+                        <a href="#" class="btn btn-outline prev-chapter" data-prev="chapter1">
+                            ← الفصل السابق
+                        </a>
+                        <a href="#" class="btn btn-primary next-chapter" data-next="chapter3">
+                            الفصل الثالث →
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 3 Content -->
+        <section id="chapter3" class="lesson-content">
+            <div class="container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">الفصل الثالث: تطور الفكر الإداري</h1>
+                    <p class="lesson-subtitle">رحلة عبر مدارس الفكر الإداري: من الإنسان الآلي إلى الإنسان المبدع</p>
+                </div>
+                
+                <!-- Point 1 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-industry"></i>
+                        المدرسة الكلاسيكية
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-user-tie"></i>
+                                فردريك تايلور (الإدارة العلمية)
+                            </h4>
+                            <div class="point-content">
+                                <p><strong>فلسفته:</strong> هناك "طريقة واحدة مثلى" لأداء كل عمل</p>
+                                <div class="term-box">
+                                    <p class="term-title">مبادئه الأساسية</p>
+                                    <ul style="padding-right: 20px;">
+                                        <li>دراسة الزمن والحركة</li>
+                                        <li>اختيار العمال وتدريبهم علمياً</li>
+                                        <li>الحوافز المالية مقابل الإنتاج</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-landmark"></i>
+                                هنري فايول (المبادئ الإدارية)
+                            </h4>
+                            <div class="point-content">
+                                <p>ركز على الإدارة من منظور شامل للمنظمة</p>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">أشهر 5 مبادئ من أصل 14</h5>
+                                    <ol style="padding-right: 20px;">
+                                        <li>تقسيم العمل</li>
+                                        <li>السلطة والمسؤولية</li>
+                                        <li>الانضباط</li>
+                                        <li>وحدة الأمر</li>
+                                        <li>وحدة التوجيه</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 2 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-heart"></i>
+                        مدرسة العلاقات الإنسانية
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-flask"></i>
+                                تجارب هاوثورن (إلتون مايو)
+                            </h4>
+                            <div class="point-content">
+                                <p><strong>الاكتشاف المذهل:</strong> الإنتاجية تزيد عندما يشعر العامل بالاهتمام والتقدير</p>
+                                <p>ليس فقط بتحسين الإضاءة أو زيادة الأجر!</p>
+                                <div class="term-box">
+                                    <p class="term-title">النتيجة الثورية</p>
+                                    <p>اكتشاف "الجماعات غير الرسمية" وتأثيرها القوي على أداء الفرد</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 3 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-brain"></i>
+                        مدارس الفكر الحديثة
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-mountain"></i>
+                                هرم ماسلو للاحتياجات
+                            </h4>
+                            <div class="point-content">
+                                <p>ترتيب احتياجات الإنسان من الأساسي إلى الأعلى:</p>
+                                <ol style="padding-right: 20px;">
+                                    <li>فسيولوجية (طعام، شراب)</li>
+                                    <li>الأمان</li>
+                                    <li>اجتماعية (انتماء)</li>
+                                    <li>التقدير</li>
+                                    <li>تحقيق الذات</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-balance-scale"></i>
+                                نظرية X و Y (ماكجريجور)
+                            </h4>
+                            <div class="point-content">
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">نظرية X (التقليدية)</h5>
+                                    <p>الموظف كسول ← يحتاج رقابة لصيقة ← الإنسان الاقتصادي</p>
+                                </div>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">نظرية Y (الحديثة)</h5>
+                                    <p>الموظف يحب العمل ← يبدع إذا توفرت البيئة ← الإنسان المبدع</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn btn-outline back-home">
+                        <i class="fas fa-home"></i>
+                        الرجوع للرئيسية
+                    </a>
+                    <div>
+                        <a href="#" class="btn btn-outline prev-chapter" data-prev="chapter2">
+                            ← الفصل السابق
+                        </a>
+                        <a href="#" class="btn btn-primary next-chapter" data-next="chapter4">
+                            الفصل الرابع →
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 4 Content -->
+        <section id="chapter4" class="lesson-content">
+            <div class="container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">الفصل الرابع: التجربة اليابانية في الإدارة</h1>
+                    <p class="lesson-subtitle">أسرار النجاح الياباني: من الدمار إلى القمة الاقتصادية</p>
+                </div>
+                
+                <!-- Point 1 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-gem"></i>
+                        الكنوز الثلاثة للإدارة اليابانية
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-user-check"></i>
+                                التوظيف مدى الحياة
+                            </h4>
+                            <div class="point-content">
+                                <p>الشركة تضمن للخريج البقاء في العمل حتى سن التقاعد</p>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">النتائج الإيجابية</h5>
+                                    <ul style="padding-right: 20px;">
+                                        <li>أمان وظيفي مطلق للموظف</li>
+                                        <li>ولاء أعمى للمنظمة</li>
+                                        <li>تقبل التغيير التكنولوجي دون خوف</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-award"></i>
+                                نظام الأقدمية
+                            </h4>
+                            <div class="point-content">
+                                <p>الترقية وزيادة الرواتب تعتمد على سنوات الخدمة</p>
+                                <div class="term-box">
+                                    <p class="term-title">المميزات</p>
+                                    <ul style="padding-right: 20px;">
+                                        <li>تقليل الصراعات والمنافسة الهدامة</li>
+                                        <li>تعزيز روح الفريق</li>
+                                        <li>وضوح المسار الوظيفي المستقبلي</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-handshake"></i>
+                                النقابة العمالية للمؤسسة
+                            </h4>
+                            <div class="point-content">
+                                <p>النقابة جزء من الإدارة، وليست ضدها</p>
+                                <p>الموظف ينتمي لنقابة "الشركة" لا "المهنة"</p>
+                                <div class="highlight-box">
+                                    <p>أهداف النقابة = أهداف نجاح الشركة</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 2 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-sitemap"></i>
+                        نظام الرنجي لاتخاذ القرار
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-arrow-up"></i>
+                                قرار من أسفل إلى أعلى
+                            </h4>
+                            <div class="point-content">
+                                <ol style="padding-right: 20px;">
+                                    <li>تبدأ الفكرة من المستويات التنفيذية</li>
+                                    <li>تعرض على جميع الأقسام ذات الصلة</li>
+                                    <li>الجميع يبدي رأيه ويوقع</li>
+                                    <li>تصعد للإدارة العليا للمصادقة النهائية</li>
+                                </ol>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-bolt"></i>
+                                سرعة التنفيذ
+                            </h4>
+                            <div class="point-content">
+                                <p><strong>رغم بطء اتخاذ القرار</strong> ← <strong>التنفيذ يكون سريعاً جداً</strong></p>
+                                <div class="term-box">
+                                    <p class="term-title">السبب</p>
+                                    <p>الجميع استوعب القرار وشارك فيه مسبقاً</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 3 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-sync-alt"></i>
+                        فلسفة التحسين المستمر
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-users"></i>
+                                حلقات الجودة
+                            </h4>
+                            <div class="point-content">
+                                <p>مجموعات صغيرة (5-10 أفراد) تجتمع دورياً لمناقشة:</p>
+                                <ul style="padding-right: 20px;">
+                                    <li>مشاكل العمل</li>
+                                    <li>تقديم حلول لتحسين الجودة</li>
+                                    <li>التطوير المستمر</li>
+                                </ul>
+                                <div class="highlight-box">
+                                    <p>العامل الياباني ليس مجرد "منفذ" بل هو "مفكر ومطور"</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-chart-line"></i>
+                                فلسفة الكايزن
+                            </h4>
+                            <div class="point-content">
+                                <p>ثقافة التحسين <strong>"البسيط والدائم"</strong></p>
+                                <div class="term-box">
+                                    <p class="term-title">مبادئ الكايزن</p>
+                                    <ul style="padding-right: 20px;">
+                                        <li>في كل شيء</li>
+                                        <li>في كل وقت</li>
+                                        <li>من قبل كل شخص</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn btn-outline back-home">
+                        <i class="fas fa-home"></i>
+                        الرجوع للرئيسية
+                    </a>
+                    <div>
+                        <a href="#" class="btn btn-outline prev-chapter" data-prev="chapter3">
+                            ← الفصل السابق
+                        </a>
+                        <a href="#" class="btn btn-primary next-chapter" data-next="chapter5">
+                            الفصل الخامس →
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 5 Content -->
+        <section id="chapter5" class="lesson-content">
+            <div class="container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">الفصل الخامس: الإدارة الاستراتيجية والقيادة</h1>
+                    <p class="lesson-subtitle">فن قيادة المؤسسات واتخاذ القرارات المصيرية</p>
+                </div>
+                
+                <!-- Point 1 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-chess-board"></i>
+                        التخطيط الاستراتيجي
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-eye"></i>
+                                الرؤية الاستراتيجية
+                            </h4>
+                            <div class="point-content">
+                                <p><strong>"أين نرى المنظمة بعد 10 سنوات؟"</strong></p>
+                                <p>الصورة الذهنية للمستقبل التي تحفز الجميع للعمل</p>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-bullseye"></i>
+                                الرسالة التنظيمية
+                            </h4>
+                            <div class="point-content">
+                                <p><strong>"لماذا نحن موجودون؟ وما هو عملنا الأساسي؟"</strong></p>
+                                <p>تحديد هوية المنظمة وسبب وجودها</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 2 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-pie"></i>
+                        تحليل SWOT المتقدم
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-thumbs-up"></i>
+                                نقاط القوة (الداخلية)
+                            </h4>
+                            <div class="point-content">
+                                <ul style="padding-right: 20px;">
+                                    <li>تكنولوجيا متطورة</li>
+                                    <li>سمعة طيبة في السوق</li>
+                                    <li>كفاءات بشرية متميزة</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-thumbs-down"></i>
+                                نقاط الضعف (الداخلية)
+                            </h4>
+                            <div class="point-content">
+                                <ul style="padding-right: 20px;">
+                                    <li>نقص السيولة المالية</li>
+                                    <li>كادر غير مدرب بشكل كاف</li>
+                                    <li>تكنولوجيا قديمة</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-star"></i>
+                                الفرص (الخارجية)
+                            </h4>
+                            <div class="point-content">
+                                <ul style="padding-right: 20px;">
+                                    <li>نمو السوق المستهدف</li>
+                                    <li>قوانين حكومية مشجعة</li>
+                                    <li>تقنيات جديدة تظهر</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-shield-alt"></i>
+                                التهديدات (الخارجية)
+                            </h4>
+                            <div class="point-content">
+                                <ul style="padding-right: 20px;">
+                                    <li>منافسين جدد أقوياء</li>
+                                    <li>عدم استقرار اقتصادي</li>
+                                    <li>تغيرات في أذواق المستهلكين</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 3 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-crown"></i>
+                        القيادة الإدارية
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-user-tie"></i>
+                                المدير vs القائد
+                            </h4>
+                            <div class="point-content">
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">المدير</h5>
+                                    <p>يستمد سلطته من المنصب الرسمي ← يتبع اللوائح والقوانين</p>
+                                </div>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">القائد</h5>
+                                    <p>يستمد قوته من التأثير الشخصي ← يقنع الآخرين باتباعه طواعية</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-user-tag"></i>
+                                أنماط القيادة
+                            </h4>
+                            <div class="point-content">
+                                <div class="term-box">
+                                    <p class="term-title">النمط الدكتاتوري (الأوتوقراطي)</p>
+                                    <p>ينفرد بالقرار ← لا يثق في المرؤوسين ← قرارات سريعة لكن غير شعبية</p>
+                                </div>
+                                <div class="term-box">
+                                    <p class="term-title">النمط الديمقراطي</p>
+                                    <p>يشارك المرؤوسين ← يهتم بمشاعرهم ← قرارات أبطأ لكن أفضل تنفيذاً</p>
+                                </div>
+                                <div class="term-box">
+                                    <p class="term-title">نمط عدم التدخل</p>
+                                    <p>يترك الحرية الكاملة ← يصلح للخبراء والمبدعين ← يحتاج موظفين متميزين</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn btn-outline back-home">
+                        <i class="fas fa-home"></i>
+                        الرجوع للرئيسية
+                    </a>
+                    <div>
+                        <a href="#" class="btn btn-outline prev-chapter" data-prev="chapter4">
+                            ← الفصل السابق
+                        </a>
+                        <a href="#" class="btn btn-primary next-chapter" data-next="chapter6">
+                            الفصل السادس →
+                            <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter 6 Content -->
+        <section id="chapter6" class="lesson-content">
+            <div class="container">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">الفصل السادس: الإدارة والذكاء الاصطناعي</h1>
+                    <p class="lesson-subtitle">ثورة الذكاء الاصطناعي في عالم الإدارة الحديثة</p>
+                </div>
+                
+                <!-- Point 1 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-robot"></i>
+                        أتمتة العمليات الإدارية (RPA)
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-cogs"></i>
+                                الروبوتات البرمجية
+                            </h4>
+                            <div class="point-content">
+                                <p>استخدام روبوتات برمجية لأتمتة المهام الروتينية مثل:</p>
+                                <ul style="padding-right: 20px;">
+                                    <li>استخراج البيانات من النماذج</li>
+                                    <li>تعبئة النماذج آلياً</li>
+                                    <li>المحاسبة والأمور المالية</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-chart-line"></i>
+                                الأثر الاقتصادي
+                            </h4>
+                            <div class="point-content">
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">خفض التكاليف</h5>
+                                    <p>خفض التكاليف بنسبة 50% إلى 70%</p>
+                                </div>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">رفع الكفاءة</h5>
+                                    <p>تحرير المديرين للتركيز على التفكير الاستراتيجي بدلاً من المعاملات الورقية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 2 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-lightbulb"></i>
+                        الذكاء الاصطناعي التوليدي
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-paint-brush"></i>
+                                التصميم والابتكار
+                            </h4>
+                            <div class="point-content">
+                                <p>استخدام الذكاء الاصطناعي في عمليات التصميم مثل:</p>
+                                <ul style="padding-right: 20px;">
+                                    <li>صناعة السيارات: تصميم آلاف النماذج افتراضياً</li>
+                                    <li>صناعة الطيران: اختبار النماذج في ثوانٍ</li>
+                                    <li>الأزياء: تصميم مجموعات جديدة آلياً</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-bolt"></i>
+                                تسريع الإنتاج
+                            </h4>
+                            <div class="point-content">
+                                <div class="term-box">
+                                    <p class="term-title">Time to Market</p>
+                                    <p>تقليل الاعتماد على أعداد كبيرة من المهندسين ← تسريع "زمن الوصول للسوق"</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 3 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-chart-bar"></i>
+                        تحليل البيانات الضخمة
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-database"></i>
+                                قرارات قائمة على البيانات
+                            </h4>
+                            <div class="point-content">
+                                <p>انتقال من القرارات الحدسية إلى القرارات المبنية على تحليل البيانات</p>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">تطبيقات عملية</h5>
+                                    <ul style="padding-right: 20px;">
+                                        <li>التنبؤ بسلوك المستهلكين</li>
+                                        <li>إدارة المخاطر المالية</li>
+                                        <li>تحسين سلسلة التوريد</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-crystal-ball"></i>
+                                التنبؤ بالأزمات
+                            </h4>
+                            <div class="point-content">
+                                <p>القدرة على التنبؤ بالأزمات قبل وقوعها من خلال:</p>
+                                <ul style="padding-right: 20px;">
+                                    <li>تحليل أنماط البيانات التاريخية</li>
+                                    <li>رصد المؤشرات التحذيرية</li>
+                                    <li>نمذجة السيناريوهات المستقبلية</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Point 4 -->
+                <div class="content-card">
+                    <h3 class="card-title">
+                        <i class="fas fa-university"></i>
+                        المستقبل: الثورة الإدارية الكاملة
+                    </h3>
+                    <div class="points-container">
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-layer-group"></i>
+                                هيكل تنظيمي مفلطح
+                            </h4>
+                            <div class="point-content">
+                                <p>تقليل المستويات الإدارية الوسيطة لأن:</p>
+                                <ul style="padding-right: 20px;">
+                                    <li>التكنولوجيا تقوم بدور الربط</li>
+                                    <li>أنظمة الرقابة الذكية تعمل آلياً</li>
+                                    <li>التواصل المباشر يصبح أسهل</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-tachometer-alt"></i>
+                                سرعة فائقة في القرارات
+                            </h4>
+                            <div class="point-content">
+                                <p>الانتقال من القرارات البطيئة إلى:</p>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">قرارات لحظية</h5>
+                                    <p>بناءً على تحليل فوري للبيانات</p>
+                                </div>
+                                <div class="highlight-box">
+                                    <h5 class="highlight-title">تخصيص ذكي للموارد</h5>
+                                    <p>استناداً إلى تحليلات دقيقة في الوقت الفعلي</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="wide-point">
+                            <h4 class="point-title">
+                                <i class="fas fa-book"></i>
+                                إدارة المعرفة الرقمية
+                            </h4>
+                            <div class="point-content">
+                                <p>تحويل خبرات المنظمة إلى:</p>
+                                <div class="term-box">
+                                    <p class="term-title">بيانات قابلة للاسترجاع</p>
+                                    <p>تخزين الخبرات في قواعد بيانات ذكية</p>
+                                </div>
+                                <div class="term-box">
+                                    <p class="term-title">معرفة قابلة للتطوير</p>
+                                    <p>تحديث وتطوير المعرفة المؤسسية باستمرار</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn btn-outline back-home">
+                        <i class="fas fa-home"></i>
+                        الرجوع للرئيسية
+                    </a>
+                    <div>
+                        <a href="#" class="btn btn-outline prev-chapter" data-prev="chapter5">
+                            ← الفصل السابق
+                        </a>
+                        <a href="#" class="btn btn-primary" onclick="alert('🎉 مبروك! لقد أكملت جميع الفصول بنجاح!')">
+                            إكمال المادة
+                            <i class="fas fa-graduation-cap"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <span class="footer-logo-text">Syntax Saviours</span>
+                    </div>
+                    <p class="footer-about">
+                        مكان لكل طالب كحيان لسه بادئ في المادة دي النهارده متخفش مش هتسقط فيها استني الي جاي
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>الفصول الدراسية</h3>
+                    <ul>
+                        <li><a href="#" class="chapter-link" data-chapter="chapter1">مدخل إلى علم الإدارة</a></li>
+                        <li><a href="#" class="chapter-link" data-chapter="chapter2">آلية الإدارة العملية</a></li>
+                        <li><a href="#" class="chapter-link" data-chapter="chapter3">تطور الفكر الإداري</a></li>
+                        <li><a href="#" class="chapter-link" data-chapter="chapter4">التجربة اليابانية</a></li>
+                        <li><a href="#" class="chapter-link" data-chapter="chapter5">الإدارة الاستراتيجية</a></li>
+                        <li><a href="#" class="chapter-link" data-chapter="chapter6">الإدارة والذكاء الاصطناعي</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الصفحة الرئيسية</a></li>
+                        <li><a href="#chapters">جميع الفصول</a></li>
+                        <li><a href="#" onclick="alert('جاري العمل على هذه الميزة!')">اختبارات تفاعلية</a></li>
+                        <li><a href="#" onclick="alert('جاري إعداد الملخصات!')">ملخصات سريعة</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>©  Made By Ahmed Hassan | لو الموقع ده فادك باي طريقة برجاء انك تدعوا لوالدتي </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const homePage = document.getElementById('home');
+            const chaptersSection = document.getElementById('chapters');
+            const lessonsContainer = document.getElementById('lessonsContainer');
+            const lessonContents = document.querySelectorAll('.lesson-content');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const chapterLinks = document.querySelectorAll('.chapter-link');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinksContainer = document.getElementById('navLinks');
+            
+            // Navigation Functions
+            function showHomePage() {
+                homePage.style.display = 'block';
+                chaptersSection.style.display = 'block';
+                lessonsContainer.style.display = 'none';
+                document.querySelector('footer').style.display = 'block';
+                
+                navLinks.forEach(link => link.classList.remove('active'));
+                document.querySelector('.nav-link[href="#home"]').classList.add('active');
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                navLinksContainer.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+            
+            function showChapter(chapterId) {
+                homePage.style.display = 'none';
+                chaptersSection.style.display = 'none';
+                lessonsContainer.style.display = 'block';
+                document.querySelector('footer').style.display = 'block';
+                
+                lessonContents.forEach(lesson => {
+                    lesson.classList.remove('active');
+                });
+                
+                const targetLesson = document.getElementById(chapterId);
+                if (targetLesson) {
+                    targetLesson.classList.add('active');
+                    
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const chapterNavLink = document.querySelector(`.nav-link[data-chapter="${chapterId}"]`);
+                    if (chapterNavLink) {
+                        chapterNavLink.classList.add('active');
+                    }
+                    
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                
+                navLinksContainer.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+            
+            // Event Listeners
+            // Home navigation
+            document.getElementById('homeLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                showHomePage();
+            });
+            
+            // Chapter navigation
+            chapterLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const chapterId = this.getAttribute('data-chapter');
+                    if (chapterId) {
+                        showChapter(chapterId);
+                    }
+                });
+            });
+            
+            // Mobile menu
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('active');
+                mobileMenuBtn.innerHTML = navLinksContainer.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Back to home buttons
+            document.querySelectorAll('.back-home').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showHomePage();
+                });
+            });
+            
+            // Navigation between chapters
+            document.querySelectorAll('.next-chapter').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const nextChapter = this.getAttribute('data-next');
+                    if (nextChapter) {
+                        showChapter(nextChapter);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.prev-chapter').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const prevChapter = this.getAttribute('data-prev');
+                    if (prevChapter) {
+                        showChapter(prevChapter);
+                    }
+                });
+            });
+            
+            // Explore button
+            document.getElementById('exploreBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.chapters-grid').scrollIntoView({ 
+                    behavior: 'smooth' 
+                });
+            });
+            
+            // Add hover effects to wide points
+            document.querySelectorAll('.wide-point').forEach(point => {
+                point.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateX(-5px)';
+                    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.3)';
+                });
+                
+                point.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateX(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // Add scroll animation to cards
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.chapter-card, .content-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+            
+            // Initialize
+            showHomePage();
+            
+            console.log('🚀 موقع الإدارة الذكية جاهز للعمل!');
+        });
+    </script>
+</body>
+</html>
